@@ -7,8 +7,19 @@ namespace Homework08.Controllers;
 
 public sealed class BooksController(LibraryDbContext db) : Controller
 {
-    public async Task<IActionResult> Index(CancellationToken ct)
-        => View(await db.Books.AsNoTracking().OrderBy(x => x.Id).ToListAsync(ct));
+    public async Task<IActionResult> Index(string? search, CancellationToken ct)
+    {
+        search = search?.Trim();
+        ViewData["Search"] = search;
+        var query = db.Books.AsNoTracking();
+        if (!string.IsNullOrEmpty(search))
+        {
+            // Обе стороны нормализуются в .NET: регистр кириллицы тоже учитывается.
+            var key = search.ToUpperInvariant();
+            query = query.Where(x => x.SearchKey.Contains(key));
+        }
+        return View(await query.OrderBy(x => x.Id).ToListAsync(ct));
+    }
 
     public async Task<IActionResult> Details(int id, CancellationToken ct)
     {
