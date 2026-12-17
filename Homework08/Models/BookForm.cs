@@ -14,4 +14,8 @@ public sealed class BookForm
     public int PublishedYear { get; set; } = DateTime.UtcNow.Year;
     [StringLength(4000), Display(Name = "Описание")]
     public string Description { get; set; } = "";
+    [Display(Name = "Фотография обложки (PNG или JPEG, до 2 МБ)")]
+    public IFormFile? Upload { get; set; }
+    [Display(Name = "Удалить текущую фотографию")]
+    public bool RemovePhoto { get; set; }
 }

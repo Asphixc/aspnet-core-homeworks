@@ -9,4 +9,6 @@ public sealed class Book
     public string Description { get; set; } = "";
     public bool IsFavorite { get; set; }
     public string SearchKey { get; set; } = "";
+    public byte[]? Photo { get; set; }
+    public string? PhotoContentType { get; set; }
 }
