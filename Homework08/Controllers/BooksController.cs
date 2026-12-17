@@ -7,7 +7,7 @@ namespace Homework08.Controllers;
 
 public sealed class BooksController(LibraryDbContext db) : Controller
 {
-    public async Task<IActionResult> Index(string? search, CancellationToken ct)
+    public async Task<IActionResult> Index(string? search, int page = 1, CancellationToken ct = default)
     {
         search = search?.Trim();
         ViewData["Search"] = search;
@@ -18,7 +18,12 @@ public sealed class BooksController(LibraryDbContext db) : Controller
             var key = search.ToUpperInvariant();
             query = query.Where(x => x.SearchKey.Contains(key));
         }
-        return View(await query.OrderBy(x => x.Id).ToListAsync(ct));
+        const int pageSize = 6;
+        var count = await query.CountAsync(ct);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(count / (double)pageSize));
+        if (page < 1 || page > totalPages) return NotFound();
+        var items = await query.OrderBy(x => x.Id).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        return View(new BookPage(items, search, page, totalPages, count));
     }
 
     public async Task<IActionResult> Details(int id, CancellationToken ct)
