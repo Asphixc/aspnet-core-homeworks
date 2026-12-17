@@ -1,0 +1,12 @@
+@model BookForm
+@{ ViewData["Title"] = "Книга"; }
+<h1>Данные книги</h1>
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="errors"></div>
+    <label asp-for="Title"></label><input asp-for="Title" /><span asp-validation-for="Title"></span>
+    <label asp-for="Author"></label><input asp-for="Author" /><span asp-validation-for="Author"></span>
+    <label asp-for="PublishedYear"></label><input asp-for="PublishedYear" /><span asp-validation-for="PublishedYear"></span>
+    <label asp-for="Description"></label><textarea asp-for="Description" rows="5"></textarea>
+    <button type="submit">Сохранить</button><a asp-action="Index">К каталогу</a>
+</form>

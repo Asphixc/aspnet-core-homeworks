@@ -1,0 +1,10 @@
+@model IReadOnlyList<Book>
+@{ ViewData["Title"] = "Каталог"; }
+<h1>Каталог книг</h1>
+@if (Model.Count == 0) { <p>Книг пока нет. <a asp-action="Create">Добавить первую</a></p> }
+<div class="grid">
+@foreach (var book in Model)
+{
+    <article><span class="tag">@book.PublishedYear @(book.IsFavorite ? "★ Избранное" : "")</span><h2><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></h2><p>@book.Author</p><a asp-action="Edit" asp-route-id="@book.Id">Редактировать</a></article>
+}
+</div>

@@ -1,0 +1,4 @@
+@model Book
+@{ ViewData["Title"] = "Удаление"; }
+<h1>Удалить «@Model.Title»?</h1><p>Книга будет удалена из каталога.</p>
+<form method="post">@Html.AntiForgeryToken()<button type="submit">Удалить книгу</button> <a asp-action="Details" asp-route-id="@Model.Id">Отмена</a></form>
