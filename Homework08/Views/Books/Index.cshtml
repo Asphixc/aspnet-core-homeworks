@@ -7,7 +7,7 @@
 <div class="grid">
 @foreach (var book in Model.Items)
 {
-    <article><span class="tag">@book.PublishedYear @(book.IsFavorite ? "★ Избранное" : "")</span><h2><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></h2><p>@book.Author</p><a asp-action="Edit" asp-route-id="@book.Id">Редактировать</a></article>
+    @await Component.InvokeAsync("BookCard", new { book })
 }
 </div>
 <nav class="pagination" aria-label="Страницы каталога">

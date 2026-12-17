@@ -1,0 +1,7 @@
+@model Book
+<article>
+@if (Model.Photo is not null) { <img src="@Url.Action("Photo", "Books", new {id = Model.Id})" alt="Обложка книги @Model.Title" style="height:180px;object-fit:contain" loading="lazy" /> }
+<span class="tag">@Model.PublishedYear @(Model.IsFavorite ? "★ Избранное" : "")</span>
+<h2><a asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></h2>
+<p>@Model.Author</p><a asp-controller="Books" asp-action="Edit" asp-route-id="@Model.Id">Редактировать</a>
+</article>
